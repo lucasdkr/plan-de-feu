@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Plan de feu</title>
+    <meta
+      name="claude:search"
+      content="Outil de plan de feu pour tournage vidéo : un plan vu de dessus où l'on place projecteurs, caméra, comédiens, flèches de mouvement, drapeaux noirs, cadres de diffusion et réflecteurs. Les zones d'éclairage sont calculées en direct, avec les ombres des drapeaux et le rebond des réflecteurs. Ressemble à un logiciel de lighting diagram ou de plan d'éclairage de plateau."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Plan <span>de feu</span></h1>
+      <div class="grp">
+        <button
+          class="tb on"
+          data-tool="select"
+          title="Sélection (V) : glisse sur le fond pour entourer plusieurs éléments"
+        >
+          Sélection
+        </button>
+        <button class="tb" data-tool="pan" title="Déplacer la vue (H, ou maintenir Espace)">✋ Vue</button>
+        <button class="tb" data-tool="arrow-cam" title="Flèche de mouvement caméra (C)">→ Caméra</button>
+        <button class="tb" data-tool="arrow-actor" title="Flèche de déplacement comédien (A)">
+          → Comédien
+        </button>
+        <button
+          class="tb"
+          id="b3d"
+          title="Vue 3D : se déplacer dans la pièce, régler les hauteurs (touche 3)"
+        >
+          Vue 3D
+        </button>
+      </div>
+      <div class="grp" id="sets" role="group" aria-label="Set d'éclairage"></div>
+      <div class="grp" id="opts"></div>
+      <div class="grp">
+        <button class="tb" id="bUndo" title="Ctrl+Z">Annuler</button>
+        <button class="tb" id="bNew">Nouveau</button>
+        <button class="tb" id="bDemo">Exemple</button>
+        <button class="tb" id="bExport">Exporter</button>
+        <button class="tb" id="bImport">Importer</button>
+        <button class="tb" id="bImg">Image</button>
+        <input type="file" id="file" accept=".json,application/json" hidden />
+      </div>
+    </header>
+
+    <div class="app">
+      <aside id="lib"></aside>
+      <main id="stage">
+        <canvas id="cv"></canvas>
+        <canvas id="cv3"></canvas>
+        <div id="bar3">
+          <button class="tb on" data-m3="orbit" title="Tourner autour du plan">Orbite</button
+          ><button class="tb" data-m3="walk" title="Marcher dans la pièce, hauteur des yeux 1,6 m">
+            Marche</button
+          ><button class="tb" data-m3="cam" title="Voir à travers la caméra sélectionnée">Vue caméra</button
+          ><button class="tb" data-m3="top" title="Vue de dessus">Dessus</button
+          ><select id="s3cam" aria-label="Caméra"></select
+          ><span id="help3"></span>
+        </div>
+        <div id="hint"></div>
+        <div id="status">Glisse un élément de la bibliothèque sur le plan.</div>
+        <div id="legend">
+          <b style="color: var(--ink)">Fausses couleurs</b>
+          <div class="bar"></div>
+          <div class="ends"><span>Noir</span><span>Correct</span><span>Brûlé</span></div>
+        </div>
+      </main>
+      <aside id="props"></aside>
+    </div>
+
+    <div id="modal"><div class="box" id="mbox"></div></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
