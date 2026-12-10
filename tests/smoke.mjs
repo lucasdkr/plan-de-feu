@@ -9,7 +9,7 @@ let url = process.argv[2], server = null;
 const shots = process.argv[3];
 if (!url) {
   execSync('npx vite build', { stdio: 'ignore' });
-  server = spawn('npx', ['vite', 'preview', '--port', '4174', '--strictPort'], { stdio: 'ignore' });
+  server = spawn('npx', ['vite', 'preview', '--port', '4174', '--strictPort'], { stdio: 'ignore', detached: true });
   url = 'http://localhost:4174/';
   for (let i = 0; i < 100; i++) {
     try { await fetch(url); break; } catch { await new Promise(r => setTimeout(r, 200)); }
@@ -91,6 +91,6 @@ console.log('éléments dans le plan :', nObjs);
 console.log('empreinte de l\'état :', state ? state.length + ' car.' : 'vide');
 if (process.env.DUMP) console.log(state);
 await browser.close();
-if (server) server.kill();
+if (server) process.kill(-server.pid);
 if (errors.length || nObjs < 10) { console.error('ÉCHEC', errors); process.exit(1); }
 console.log('OK : aucune erreur');
