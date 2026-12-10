@@ -8,6 +8,11 @@ sets studio / nuit / jour). Une vue 3D permet de se déplacer dans la pièce et 
 Projet issu de l'artifact « Plan de feu » ; le fichier d'origine est conservé dans
 `reference/original.html`.
 
+## En ligne
+
+L'appli est publiée automatiquement sur https://lucasdkr.github.io/plan-de-feu/ à chaque envoi sur `main`
+(voir `.github/workflows/deploy.yml`).
+
 ## Lancer
 
 ```bash
